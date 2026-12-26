@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 15%, #30245f, transparent 40%),
+        radial-gradient(circle at 85% 85%, #25204c, transparent 40%),
+        #0b0d19;
+}
+
+/* PAGE */
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.header p {
+    color: #9999b2;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+/* MAIN CONTAINER */
+
+.main-container {
+    width: 100%;
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* CALCULATOR */
+
+.calculator {
+    width: 100%;
+    padding: 27px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 26px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+    backdrop-filter: blur(20px);
+}
+
+.calculator-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #aaa9c0;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+}
+
+.status {
+    color: #7ee7ae;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status i {
+    width: 7px;
+    height: 7px;
+    background: #7ee7ae;
+    border-radius: 50%;
+}
+
+/* DISPLAY */
+
+.display {
+    min-height: 155px;
+    padding: 25px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+#previousOperand {
+    width: 100%;
+    min-height: 28px;
+    color: #9998b0;
+    font-size: 15px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#currentOperand {
+    width: 100%;
+    color: white;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.buttons button {
+    width: 100%;
+    height: 62px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.buttons button:hover {
+    background: rgba(255,255,255,0.19);
+    transform: translateY(-2px);
+}
+
+.buttons button:active {
+    transform: scale(0.93);
+}
+
+/* SPECIAL BUTTONS */
+
+.buttons .function {
+    background: rgba(167,139,250,0.16);
+    color: #c4b5fd;
+}
+
+.buttons .operator {
+    background: rgba(167,139,250,0.22);
+    color: #c4b5fd;
+    font-size: 24px;
+}
+
+.buttons .equal {
+    background: linear-gradient(135deg, #a78bfa, #7045db);
+    color: white;
+    font-size: 26px;
+    box-shadow: 0 5px 18px rgba(112,69,219,0.35);
+}
+
+.buttons .equal:hover {
+    background: linear-gradient(135deg, #b9a5ff, #8058ed);
+}
+
+/* CALCULATOR FOOTER */
+
+.calculator-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 23px;
+    color: #85849d;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* HISTORY PANEL */
+
+.history-panel {
+    padding: 25px;
+    min-height: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 26px;
+    backdrop-filter: blur(20px);
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.history-heading h3 {
+    font-size: 19px;
+}
+
+.history-heading p {
+    color: #9999b2;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.clear-history {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(167,139,250,0.15);
+    color: #c4b5fd;
+    font-size: 11px;
+}
+
+.clear-history:hover {
+    background: rgba(167,139,250,0.3);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-top: 18px;
+}
+
+.empty-history {
+    color: #85849d;
+    font-size: 12px;
+    text-align: center;
+    padding: 35px 5px;
+}
+
+.history-item {
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    animation: fadeIn 0.3s ease;
+}
+
+.history-expression {
+    color: #9999b2;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.history-result {
+    color: #c4b5fd;
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #77768e;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 700px) {
+
+    .page {
+        justify-content: flex-start;
+        padding: 30px 15px;
+    }
+
+    .header {
+        margin-bottom: 25px;
+    }
+
+    .logo {
+        font-size: 31px;
+    }
+
+    .main-container {
+        max-width: 410px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .calculator {
+        padding: 22px;
+    }
+
+    .display {
+        min-height: 135px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    .buttons button {
+        height: 58px;
+        font-size: 19px;
+    }
+
+    .history-panel {
+        min-height: auto;
+    }
+
+    .history-list {
+        max-height: 220px;
+    }
+
+    footer {
+        margin-top: 25px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .page {
+        padding: 25px 10px;
+    }
+
+    .calculator {
+        padding: 16px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .buttons button {
+        height: 53px;
+        font-size: 17px;
+    }
+
+    .display {
+        min-height: 115px;
+    }
+
+    .history-panel {
+        padding: 18px;
+    }
+}
+
+
